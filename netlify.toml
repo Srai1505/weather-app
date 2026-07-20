@@ -1,11 +1,11 @@
 
 
 [build]
-  # Netlify pehle ye command chalayega (jaise humne khud "npm run build" chalaya)
+  
   command = "npm run build"
-  # Build ke baad jo static files banti hain (dist/ folder), unhe live karega
+  
   publish = "dist"
-  # Netlify Functions kaha dhoondhni hai (humara backend proxy yahi hai)
+  
   functions = "netlify/functions"
 
 
