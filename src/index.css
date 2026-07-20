@@ -1,0 +1,192 @@
+
+@import "tailwindcss";
+
+
+:root {
+  --font-display: "Fraunces", serif; /* bade temperature numbers ke liye */
+  --font-body: "Inter", sans-serif; /* baaki saara text */
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  overflow-x: hidden;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.sun-glow {
+  animation: sunPulse 6s ease-in-out infinite;
+}
+@keyframes sunPulse {
+  0%,
+  100% {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+  50% {
+    transform: scale(1.06);
+    filter: brightness(1.15);
+  }
+}
+
+.sun-rays {
+  animation: rotateRays 40s linear infinite;
+  transform-origin: center;
+}
+@keyframes rotateRays {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+
+.cloud-float-1 {
+  animation: floatCloud1 22s ease-in-out infinite;
+}
+.cloud-float-2 {
+  animation: floatCloud2 28s ease-in-out infinite;
+}
+.cloud-float-3 {
+  animation: floatCloud3 18s ease-in-out infinite;
+}
+@keyframes floatCloud1 {
+  0%,
+  100% {
+    transform: translateX(0px);
+  }
+  50% {
+    transform: translateX(30px);
+  }
+}
+@keyframes floatCloud2 {
+  0%,
+  100% {
+    transform: translateX(0px);
+  }
+  50% {
+    transform: translateX(-40px);
+  }
+}
+@keyframes floatCloud3 {
+  0%,
+  100% {
+    transform: translateX(0px);
+  }
+  50% {
+    transform: translateX(20px);
+  }
+}
+
+
+.rain-drop {
+  animation: rainFall linear infinite;
+}
+@keyframes rainFall {
+  0% {
+    transform: translateY(-10%);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(110vh);
+    opacity: 0.4;
+  }
+}
+
+
+
+.snow-flake {
+  animation: snowFall linear infinite;
+}
+@keyframes snowFall {
+  0% {
+    transform: translateY(-10%) translateX(0px);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  50% {
+    transform: translateY(50vh) translateX(15px);
+  }
+  100% {
+    transform: translateY(110vh) translateX(-10px);
+    opacity: 0.6;
+  }
+}
+
+
+
+
+.lightning-flash {
+  animation: flash 5s ease-in-out infinite;
+}
+@keyframes flash {
+  0%,
+  92%,
+  100% {
+    opacity: 0;
+  }
+  93% {
+    opacity: 0.55;
+  }
+  95% {
+    opacity: 0;
+  }
+  96% {
+    opacity: 0.3;
+  }
+  98% {
+    opacity: 0;
+  }
+}
+
+/* Card enter animation */
+.rise-in {
+  animation: riseIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes riseIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Custom scrollbar hourly strip ke liye */
+.thin-scroll::-webkit-scrollbar {
+  height: 6px;
+}
+.thin-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+}
+.thin-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
