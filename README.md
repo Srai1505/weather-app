@@ -33,6 +33,8 @@ A modern and responsive weather application that provides real-time weather info
 
 ## Live Demo Link
 
+https://skydiary.netlify.app/
+
 
 
 ## Author
